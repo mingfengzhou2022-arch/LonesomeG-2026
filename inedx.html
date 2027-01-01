@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>THE ANNUAL CREATIVE REVIEW · 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps (Nocturne) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-5: #b89ce8;
+      --data-context: #4a5d80;
+
+      /* Semantic & Focus */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Noto Serif SC', 'EB Garamond', serif;
+      --font-display-en: 'EB Garamond', 'Noto Serif SC', serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans SC', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --hairline-brass: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.06);
+      --brass-glow: radial-gradient(circle at 86% 12%, rgba(223, 170, 91, 0.10), transparent 48%),
+                    radial-gradient(circle at 12% 85%, rgba(124, 196, 232, 0.05), transparent 44%);
+      --heading-tracking: -0.01em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 12%, transparent);
+      --lavender-tint: color-mix(in srgb, var(--data-5) 12%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout container */
+    .page-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Top observatory masthead & Hero */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .coord-muted {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hero-title .brass-accent {
+      font-family: var(--font-display-en);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-sm) 0 0;
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      margin: var(--space-md) 0 0;
+      font-size: var(--body-size);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .hero-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quick-tag-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-ghost {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-ghost:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost.is-active {
+      background-color: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .chip-btn.is-active {
+      background-color: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .chip-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+
+    /* Hero right teaser panel */
+    .persona-teaser-card {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .teaser-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.2;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+    .badge-lavender {
+      background: var(--lavender-tint);
+      color: var(--data-5);
+      border-color: color-mix(in srgb, var(--data-5) 35%, transparent);
+    }
+    .teaser-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .teaser-en {
+      font-family: var(--font-display-en);
+      font-style: italic;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .teaser-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .hero-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+    .mini-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mini-stat-val {
+      font-family: var(--font-display-en);
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-stat-lbl {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section headers */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 62ch;
+      font-size: 0.9375rem;
+    }
+
+    /* Midnight panel treatment */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    /* Poem Slips Oracle (Section 1) */
+    .oracle-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .oracle-stage {
+      background: var(--surface-container);
+      background-image: var(--brass-glow);
+      border: var(--hairline-brass);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .slip-card-featured {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      position: relative;
+      min-height: 290px;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .slip-card-featured.is-drawing {
+      opacity: 0.35;
+      transform: translateY(6px);
+    }
+    .slip-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .slip-serial {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+    }
+    .slip-verse-main {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      line-height: 1.75;
+      color: var(--on-surface);
+      white-space: pre-line;
+      margin: 0;
+    }
+    .slip-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .slip-source-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .oracle-sidebar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .oracle-note-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .oracle-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .oracle-note-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+    .oracle-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .oracle-secondary-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .oracle-status-msg {
+      min-height: 1.4em;
+      font-size: 0.85rem;
+      color: var(--positive);
+      margin: 0;
+    }
+
+    /* Search & 50 Slips Grid */
+    .slip-browser-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+    .input-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .text-input {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input:hover { border-color: var(--tertiary); }
+    .text-input:focus { border-color: var(--primary); }
+
+    .slips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .slip-mini-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .slip-mini-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+    .slip-mini-card.is-selected {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .slip-mini-verse {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      white-space: pre-line;
+      margin: 0;
+    }
+    .slip-mini-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .slip-mini-title {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .expand-row {
+      display: flex;
+      justify-content: center;
+      padding-top: var(--space-sm);
+    }
+
+    /* Core Stats (Section 2) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-display-en);
+      font-size: clamp(2.1rem, 1.8rem + 1.2vw, 2.8rem);
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+    }
+    .stats-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+    .roster-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .roster-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+    .poem-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      font-size: 0.825rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Imagery Leaderboard (Section 3) */
+    .imagery-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .imagery-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .imagery-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .imagery-item:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .imagery-item.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .imagery-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .imagery-rank-name {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .imagery-rank-num {
+      font-family: var(--font-label);
+      color: var(--primary);
+      font-size: 0.875rem;
+    }
+    .imagery-score {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--tertiary);
+    }
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .imagery-detail-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .imagery-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .sample-quote-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .sample-quote-text {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      white-space: pre-line;
+      margin: 0 0 var(--space-xs);
+    }
+    .sample-quote-src {
+      font-size: 0.825rem;
+      color: var(--primary);
+    }
+
+    /* Emotional Spectrum & Literary Personality (Section 4) */
+    .personality-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .trait-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .trait-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .trait-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+    .trait-val {
+      font-family: var(--font-label);
+      color: var(--primary);
+    }
+    .trait-track {
+      height: 6px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .trait-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+    }
+    .emotion-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .emotion-callout {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Awards & Fingerprint (Section 5) */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .award-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .award-quote {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      white-space: pre-line;
+      margin: 0;
+    }
+    .award-reason {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .fingerprint-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .fp-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .fp-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .fp-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .fp-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container query example */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .oracle-secondary-actions { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .oracle-stage,
+      .stats-split,
+      .imagery-split,
+      .personality-split,
+      .fingerprint-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-inner { padding: 0 var(--space-md); }
+      .hero-mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .oracle-stage { padding: var(--space-lg); }
+      .slip-card-featured { padding: var(--space-lg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Concise Interactive Intro -->
+  <header class="hero-header" id="intro">
+    <div class="hero-inner">
+      <div class="telemetry-bar">
+        <span class="coord-label">THE ANNUAL CREATIVE REVIEW · 2026</span>
+        <span class="coord-muted">ARCHIVE: 2026.01 — 2026.12 · 49 POEMS INDEXED</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">
+            2026 年度创作回顾 <span class="brass-accent">Nocturne</span>
+          </h1>
+          <p class="deck-brass">MIDNIGHT OBSERVATORY · 写给星辰、雨夜与温柔梦境的一年</p>
+          <p class="hero-lede">
+            这一年，你写下 49 篇诗与手记——在冬夜门前的雾气里，在木星与火星的轨道间，把脆弱的纸月、玻璃糖果罐与沉默的瞬间，折成星图里的微光。
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="jumpAndDrawSlip()">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>立即抽取 2026 诗签</span>
+            </button>
+            <a href="#core-stats" class="btn btn-secondary">
+              <i data-lucide="compass" aria-hidden="true"></i>
+              <span>查看创作星图与数据</span>
+            </a>
+          </div>
+
+          <div class="hero-quick-tags" role="group" aria-label="快速筛选诗签主题">
+            <span class="quick-tag-label">一键直达心境：</span>
+            <button type="button" class="chip-btn" onclick="quickFilterJump('宇宙浪漫')">宇宙浪漫</button>
+            <button type="button" class="chip-btn" onclick="quickFilterJump('告白深情')">告白深情</button>
+            <button type="button" class="chip-btn" onclick="quickFilterJump('童话梦幻')">童话梦幻</button>
+            <button type="button" class="chip-btn" onclick="quickFilterJump('哲思沉思')">哲思沉思</button>
+            <button type="button" class="chip-btn" onclick="quickFilterJump('失落悲凉')">失落悲凉</button>
+          </div>
+        </div>
+
+        <aside class="persona-teaser-card" aria-label="文学人格与核心数据概览">
+          <div class="teaser-top">
+            <span class="badge badge-brass">2026 文学人格</span>
+            <a href="#personality" class="coord-label" style="text-decoration:none;">查看完整画像 →</a>
+          </div>
+          <div>
+            <h2 class="teaser-name">梦境观测者</h2>
+            <div class="teaser-en">The Dreaming Observer</div>
+          </div>
+          <p class="teaser-desc">
+            习惯站在夜色与梦境的临界点：用天文物理的距离丈量爱意，用童话里的糖果罐与游隼保存不被喧嚣磨损的天真。
+          </p>
+          <div class="hero-mini-stats">
+            <div class="mini-stat">
+              <span class="mini-stat-val">49</span>
+              <span class="mini-stat-lbl">年度总篇目</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-val">38</span>
+              <span class="mini-stat-lbl">长诗 / 自由诗</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-val">11</span>
+              <span class="mini-stat-lbl">三行 / 微诗</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-val">2</span>
+              <span class="mini-stat-lbl">归档卷辑</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- SECTION 1: 50 绝美诗签抽卡机 (MOVED UP FRONT) -->
+    <section class="section-block" id="poem-slips" aria-labelledby="slips-heading">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">01 / THE POEM SLIP ORACLE</span>
+          <h2 class="section-title" id="slips-heading">50 绝美诗签抽卡机</h2>
+          <p class="section-sub">
+            从 2026 年创作中精选 50 枚双行以上完整诗签，支持按情感主题筛选、随机抽卡、星标收藏与全文检索。
+          </p>
+        </div>
+        <div class="badge badge-brass" id="draw-counter-badge">已观测 1 枚 · 收藏 0 枚</div>
+      </div>
+
+      <!-- Filter controls -->
+      <div class="oracle-controls">
+        <div class="filter-row" id="slip-filter-bar" role="group" aria-label="诗签类别筛选">
+          <button type="button" class="chip-btn is-active" data-cat="全部" onclick="setSlipCategory('全部')">
+            <span>全部</span><span class="chip-count">50</span>
+          </button>
+          <button type="button" class="chip-btn" data-cat="宇宙浪漫" onclick="setSlipCategory('宇宙浪漫')">
+            <span>宇宙浪漫</span><span class="chip-count">10</span>
+          </button>
+          <button type="button" class="chip-btn" data-cat="告白深情" onclick="setSlipCategory('告白深情')">
+            <span>告白深情</span><span class="chip-count">10</span>
+          </button>
+          <button type="button" class="chip-btn" data-cat="童话梦幻" onclick="setSlipCategory('童话梦幻')">
+            <span>童话梦幻</span><span class="chip-count">10</span>
+          </button>
+          <button type="button" class="chip-btn" data-cat="哲思沉思" onclick="setSlipCategory('哲思沉思')">
+            <span>哲思沉思</span><span class="chip-count">10</span>
+          </button>
+          <button type="button" class="chip-btn" data-cat="失落悲凉" onclick="setSlipCategory('失落悲凉')">
+            <span>失落悲凉</span><span class="chip-count">10</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-ghost" id="fav-filter-btn" onclick="toggleFavoriteFilter()">
+          <i data-lucide="bookmark" aria-hidden="true"></i>
+          <span id="fav-filter-text">仅看已收藏 (0)</span>
+        </button>
+      </div>
+
+      <!-- Interactive Draw Stage -->
+      <div class="oracle-stage card-wrapper">
+        <article class="slip-card-featured" id="featured-slip-card" aria-live="polite">
+          <div class="slip-meta-row">
+            <span class="slip-serial" id="featured-serial">SLIP #001 / 050</span>
+            <span class="badge badge-brass" id="featured-category">宇宙浪漫</span>
+          </div>
+
+          <blockquote class="slip-verse-main" id="featured-verse"></blockquote>
+
+          <div class="slip-footer-row">
+            <span class="slip-source-title" id="featured-title"></span>
+            <span class="coord-muted" id="featured-line-info">CONTIGUOUS STANZA</span>
+          </div>
+        </article>
+
+        <div class="oracle-sidebar">
+          <div class="oracle-note-box">
+            <span class="oracle-note-label">观测札记 · CURATOR NOTE</span>
+            <p class="oracle-note-text" id="featured-note"></p>
+          </div>
+
+          <div class="oracle-action-stack">
+            <button type="button" class="btn btn-primary" onclick="drawRandomSlip()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              <span>随机抽取一签</span>
+            </button>
+
+            <div class="oracle-secondary-actions">
+              <button type="button" class="btn btn-secondary" onclick="stepSlip(-1)">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>上一签</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="stepSlip(1)">
+                <span>下一签</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="btn btn-ghost" id="fav-toggle-btn" onclick="toggleCurrentFavorite()">
+                <i data-lucide="star" aria-hidden="true"></i>
+                <span id="fav-toggle-label">收藏此签</span>
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="copyCurrentSlip()">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span>复制诗句</span>
+              </button>
+            </div>
+            <p class="oracle-status-msg" id="oracle-status-msg" role="status"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Grid Index of 50 Slips -->
+      <div class="slip-browser-bar">
+        <div class="input-group">
+          <label class="input-label" for="slip-search-input">检索 50 枚诗签（输入诗题或诗句关键词）</label>
+          <input type="text" id="slip-search-input" class="text-input" placeholder="例如：银河、雨、糖果罐、游隼、纸月…" oninput="handleSlipSearch(this.value)">
+        </div>
+        <span class="coord-muted" id="filtered-count-label">当前显示 50 枚诗签</span>
+      </div>
+
+      <div class="slips-grid" id="slips-grid"></div>
+
+      <div class="expand-row" id="expand-row">
+        <button type="button" class="btn btn-secondary" id="expand-grid-btn" onclick="toggleShowAllGrid()">
+          展开全部 50 枚诗签图鉴
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 2026 Core Stats -->
+    <section class="section-block reveal-item" id="core-stats" aria-labelledby="stats-heading">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">02 / ANNUAL TELEMETRY</span>
+          <h2 class="section-title" id="stats-heading">2026 核心创作统计</h2>
+          <p class="section-sub">
+            全年度共收录 49 篇原创诗作，横跨宏大叙事的长自由诗与凝练一瞬的三行微诗，编入两大档案卷辑。
+          </p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="coord-label">TOTAL ARCHIVED</span>
+          <div class="kpi-value">49</div>
+          <span class="kpi-note">年度总诗作数（篇）</span>
+        </div>
+        <div class="kpi-card">
+          <span class="coord-label">LONG-FORM POEMS</span>
+          <div class="kpi-value">38</div>
+          <span class="kpi-note">自由长诗 · 占比 77.6%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="coord-label">THREE-LINE & MICRO</span>
+          <div class="kpi-value">11</div>
+          <span class="kpi-note">三行诗与短章微诗 · 占比 22.4%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="coord-label">CURATED VOLUMES</span>
+          <div class="kpi-value">2</div>
+          <span class="kpi-note">独立篇目正卷 + 笔记括号手记卷</span>
+        </div>
+      </div>
+
+      <div class="stats-split">
+        <div class="panel">
+          <div class="slip-meta-row" style="margin-bottom: var(--space-md);">
+            <span class="coord-label">体裁与卷辑结构分布</span>
+            <button type="button" class="btn btn-ghost" id="chart-mode-btn" onclick="toggleStatsChartMode()">
+              切换至：卷辑来源视图
+            </button>
+          </div>
+          <div class="observation-well">
+            <div class="chart-box">
+              <canvas id="statsChart" aria-label="2026 诗歌体裁与卷辑统计图表"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="coord-label">篇目索引核对 · POEM ROSTER</span>
+          <p class="section-sub" style="margin-bottom: var(--space-md);">
+            点击下方体裁分类，检视 2026 年 49 篇诗作的具体篇名归属。
+          </p>
+          <div class="roster-tabs" role="group" aria-label="切换篇目名录">
+            <button type="button" class="chip-btn is-active" id="roster-btn-micro" onclick="setRosterTab('micro')">
+              三行 / 微诗 (11)
+            </button>
+            <button type="button" class="chip-btn" id="roster-btn-long" onclick="setRosterTab('long')">
+              长诗 / 自由诗 (38)
+            </button>
+          </div>
+          <div class="roster-chips" id="roster-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Top 5 Imagery Leaderboard -->
+    <section class="section-block reveal-item" id="imagery-rank" aria-labelledby="imagery-heading">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">03 / TOP 5 IMAGERY LEADERBOARD</span>
+          <h2 class="section-title" id="imagery-heading">五大高频意象星榜</h2>
+          <p class="section-sub">
+            2026 年的意象坐标从深空天体延展至街头微光。点击任意意象，即可调取对应的诗行实证。
+          </p>
+        </div>
+      </div>
+
+      <div class="imagery-split">
+        <div class="imagery-list" id="imagery-list" role="list"></div>
+
+        <div class="panel imagery-detail-panel" id="imagery-detail-panel" aria-live="polite">
+          <div class="slip-meta-row">
+            <span class="badge badge-brass" id="imagery-detail-rank">TOP 01</span>
+            <span class="coord-label" id="imagery-detail-en">COSMOS & STARS</span>
+          </div>
+          <h3 class="section-title" style="font-size: var(--subhead-size);" id="imagery-detail-title"></h3>
+          <p class="section-sub" id="imagery-detail-desc" style="margin-top:0;"></p>
+          <div>
+            <span class="coord-muted" style="display:block; margin-bottom: var(--space-xs);">高频关联词簇</span>
+            <div class="imagery-keywords" id="imagery-keywords"></div>
+          </div>
+          <div id="imagery-samples" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Emotional Spectrum & Literary Personality -->
+    <section class="section-block reveal-item" id="personality" aria-labelledby="personality-heading">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">04 / EMOTIONAL SPECTRUM & PERSONA</span>
+          <h2 class="section-title" id="personality-heading">情感光谱与文学人格画像</h2>
+          <p class="section-sub">
+            在炽热告白与宇宙孤寂之间取得平衡——你的书写始终带有温柔的观察距离。
+          </p>
+        </div>
+      </div>
+
+      <div class="personality-split">
+        <div class="panel">
+          <span class="coord-label">情感光谱占比 · EMOTIONAL DISTRIBUTION</span>
+          <div class="observation-well" style="margin-top: var(--space-md);">
+            <div class="chart-box">
+              <canvas id="emotionChart" aria-label="2026 诗歌情感光谱分布图"></canvas>
+            </div>
+          </div>
+          <div class="emotion-pills" id="emotion-pills"></div>
+          <div class="emotion-callout" id="emotion-callout">
+            点击上方情感标签，查看该情绪频谱在 2026 诗集中的代表表达方式。
+          </div>
+        </div>
+
+        <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-lg);">
+          <div>
+            <div class="slip-meta-row">
+              <span class="badge badge-brass">PERSONA ARCHETYPE</span>
+              <span class="coord-label">OBS-2026-ALPHA</span>
+            </div>
+            <h3 class="section-title" style="margin-top: var(--space-md);">
+              梦境观测者 <span class="teaser-en">The Dreaming Observer</span>
+            </h3>
+            <p class="section-sub" style="margin-top: var(--space-sm);">
+              你不是被动承受情绪的人，而是习惯为情绪建立一座微缩天文台：当现实过于喧嚣，你把爱意折进纸月、把遗憾留在电话亭的雨里、把老去的时光装进透明糖果罐。
+            </p>
+          </div>
+
+          <div class="trait-bars">
+            <div class="trait-row">
+              <div class="trait-head"><span>造梦与童话构建力</span><span class="trait-val">92%</span></div>
+              <div class="trait-track"><div class="trait-fill" style="width:92%; background:var(--data-1);"></div></div>
+            </div>
+            <div class="trait-row">
+              <div class="trait-head"><span>克制而深沉的浪漫指数</span><span class="trait-val">88%</span></div>
+              <div class="trait-track"><div class="trait-fill" style="width:88%; background:var(--data-2);"></div></div>
+            </div>
+            <div class="trait-row">
+              <div class="trait-head"><span>哲学逆向思辨与反讽</span><span class="trait-val">84%</span></div>
+              <div class="trait-track"><div class="trait-fill" style="width:84%; background:var(--data-3);"></div></div>
+            </div>
+            <div class="trait-row">
+              <div class="trait-head"><span>孤独感中的温柔底色</span><span class="trait-val">81%</span></div>
+              <div class="trait-track"><div class="trait-fill" style="width:81%; background:var(--data-4);"></div></div>
+            </div>
+          </div>
+
+          <div class="observation-well" style="padding: var(--space-md);">
+            <span class="coord-label">灵魂判词 · SIGNATURE MOTTO</span>
+            <p style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: 1.05rem; color: var(--on-surface);">
+              “在冬夜、城市和歌声的裂缝中 / 牵住了爱人的手” —— 即使面对恒星枯竭与宇宙沉默，你依然选择在结尾留下一盏温暖的灯。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Annual Awards & Signature Writing Fingerprint -->
+    <section class="section-block reveal-item" id="awards-fingerprint" aria-labelledby="awards-heading">
+      <div class="section-head">
+        <div>
+          <span class="coord-label">05 / ANNUAL AWARDS & WRITING FINGERPRINT</span>
+          <h2 class="section-title" id="awards-heading">年度诗歌大赏与创作指纹</h2>
+          <p class="section-sub">
+            六项年度高光诗行桂冠，以及独属于你 2026 年的修辞与句法指纹。
+          </p>
+        </div>
+      </div>
+
+      <div class="awards-grid">
+        <article class="award-card">
+          <div>
+            <span class="badge badge-brass">年度最佳开篇 · BEST OPENING</span>
+            <p class="award-quote" style="margin-top: var(--space-md);">一亿颗水珠不是场雨
+除非他们落下</p>
+          </div>
+          <div>
+            <p class="award-reason">以近似数学定义的冷静起笔，瞬间引出后面“吻我的伞”的极致温柔。</p>
+            <span class="coord-label" style="display:block; margin-top:var(--space-xs);">《雨》</span>
+          </div>
+        </article>
+
+        <article class="award-card">
+          <div>
+            <span class="badge badge-mint">年度最美隐喻 · BEST METAPHOR</span>
+            <p class="award-quote" style="margin-top: var(--space-md);">你，你，你——
+总喜欢躲在云后面
+晚霞只是你藏不住的侧颜</p>
+          </div>
+          <div>
+            <p class="award-reason">将整片暮色天空收束为一个害羞躲藏的剪影，灵动又深情。</p>
+            <span class="coord-label" style="display:block; margin-top:var(--space-xs);">《你》</span>
+          </div>
+        </article>
+
+        <article class="award-card">
+          <div>
+            <span class="badge badge-brass">年度最佳收束 · BEST CLOSING</span>
+            <p class="award-quote" style="margin-top: var(--space-md);">我幸福地暗想
+幸好雨没有吻过你的眼睛</p>
+          </div>
+          <div>
+            <p class="award-reason">把偏爱与守护藏进一个无人知晓的“暗想”里，余韵悠长。</p>
+            <span class="coord-label" style="display:block; margin-top:var(--space-xs);">《雨》</span>
+          </div>
+        </article>
+
+        <article class="award-card">
+          <div>
+            <span class="badge badge-lavender">年度最甜梦境 · MOST WHIMSICAL</span>
+            <p class="award-quote" style="margin-top: var(--space-md);">梦里我轻轻敲碎罐子
+从里面飞出一些小小的透明的精灵</p>
+          </div>
+          <div>
+            <p class="award-reason">衰老与告别被写成一场玻璃糖果罐里的童话释放，清澈动人。</p>
+            <span class="coord-label" style="display:block; margin-top:var(--space-xs);">《给我留一个糖果罐》</span>
+          </div>
+        </article>
+
+        <article class="award-card">
+          <div>
+            <span class="badge badge-coral">年度最深哲思 · DEEPEST REFLECTION</span>
+            <p class="award-quote" style="margin-top: var(--space-md);">在街角提着灯笼，吸引行人
+而他只是经过</p>
+          </div>
+          <div>
+            <p class="award-reason">用“美丽的误会”解构等待与宿命，克制冷静却直击人心。</p>
+            <span class="coord-label" style="display:block; margin-top:var(--space-xs);">《灯笼》</span>
+          </div>
+        </article>
+
+        <article class="award-card">
+          <div>
+            <span class="badge">年度宇宙告白 · COSMIC CONFESSION</span>
+            <p class="award-quote" style="margin-top: var(--space-md);">可你像气体游离，而我只是固体
+我却总觉得，透过你深深的气体云
+有一颗同样炽热的心</p>
+          </div>
+          <div>
+            <p class="award-reason">以太阳系行星的物理形态隐喻两个灵魂的隔阂与感应。</p>
+            <span class="coord-label" style="display:block; margin-top:var(--space-xs);">《木星和火星》</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Signature Writing Fingerprint -->
+      <div class="panel fingerprint-panel">
+        <div class="fp-nav" role="tablist" aria-label="创作指纹维度">
+          <span class="coord-label" style="margin-bottom: var(--space-xs);">WRITING FINGERPRINT · 四大修辞指纹</span>
+          <button type="button" class="fp-btn is-active" onclick="selectFingerprint(0)">
+            <span>01 / 排比呼告与叠词渲染</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="fp-btn" onclick="selectFingerprint(1)">
+            <span>02 / 天体拟人与逆向反讽</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="fp-btn" onclick="selectFingerprint(2)">
+            <span>03 / 极致尺度的物理对比</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="fp-btn" onclick="selectFingerprint(3)">
+            <span>04 / 临界瞬间的留白转折</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="observation-well" id="fp-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>THE ANNUAL CREATIVE REVIEW · 2026</span>
+      <span>档案依据：2026 年全卷 49 篇原创诗作及手记整理（诗签库已严格收录 50 枚双行以上节选）</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       DATA: 50 Curated Poem Slips (Every slip >= 2 contiguous lines)
+       Strictly EXCLUDES 《疑心病》, 《败血症》, 《Would You Tell Me About That Place》
+       ===================================================================== */
+    const POEM_SLIPS = [
+      // 1-10: 宇宙浪漫
+      {
+        id: 1,
+        cat: `宇宙浪漫`,
+        title: `《纸月》`,
+        verse: `就让这纸折的星月\n倒挂在太古老的宇宙\n想象一只纸鹤\n低掠过一条鎏金的河`,
+        note: `以轻薄纸折之物对抗“太古老的宇宙”，举重若轻的东方浪漫。`
+      },
+      {
+        id: 2,
+        cat: `宇宙浪漫`,
+        title: `《木星和火星》`,
+        verse: `可你像气体游离，而我只是固体\n残酷地，我只得明晰这个真理\n我却总觉得，透过你深深的气体云\n有一颗同样炽热的心`,
+        note: `用行星物理态的差异，写尽灵魂相望时的笃定与温柔。`
+      },
+      {
+        id: 3,
+        cat: `宇宙浪漫`,
+        title: `《陪你看星星》`,
+        verse: `所有人都睡着了，我们去看星星吧\n变成草甸上的两颗小石头\n依偎，直到星星也睡着了，闭上它遥远的眼睛`,
+        note: `把宏大的星空哄入睡梦，只留下草甸上两颗小石头的私密静谧。`
+      },
+      {
+        id: 4,
+        cat: `宇宙浪漫`,
+        title: `《玻璃心》`,
+        verse: `繁星若尘\n紧靠着宇宙的心房\n听见剔透的水晶\n撞击夜的幕墙`,
+        note: `极微小的“尘”与极宏大的“宇宙心房”并置，清脆如水晶回响。`
+      },
+      {
+        id: 5,
+        cat: `宇宙浪漫`,
+        title: `《使命》`,
+        verse: `去银河，亲爱的，在银河\n你会看到我同群星燃烧的帆影`,
+        note: `没有铁铸的锚，也要航向银河，是属于小船的孤勇宣言。`
+      },
+      {
+        id: 6,
+        cat: `宇宙浪漫`,
+        title: `《良夜》`,
+        verse: `在良夜里我路过一个宇宙的历史\n梦见一些七彩的泡影\n亲吻湿漉的繁星`,
+        note: `将散步的夜晚拉长为一个宇宙的历史，浪漫到近乎神迹。`
+      },
+      {
+        id: 7,
+        cat: `宇宙浪漫`,
+        title: `《有时》`,
+        verse: `看\n每一秒都绚烂着的夏夜\n定是众神燃放的花火`,
+        note: `一句“看”字起兴，将凡间夏夜升格为众神的庆典。`
+      },
+      {
+        id: 8,
+        cat: `宇宙浪漫`,
+        title: `《转》`,
+        verse: `那又怎么样呢？\n太阳并没有围着我们转\n只是他犯的众多错误之一`,
+        note: `极其可爱的宇宙级傲娇与反讽，瞬间消解了人类在宇宙中的渺小感。`
+      },
+      {
+        id: 9,
+        cat: `宇宙浪漫`,
+        title: `《在仲夏未至的时节》`,
+        verse: `夜的留白\n月光洒了一地牛奶\n留下一颗星哭泣`,
+        note: `白茫茫的月光像打翻的牛奶，孤独的那颗星成了画面的眼泪。`
+      },
+      {
+        id: 10,
+        cat: `宇宙浪漫`,
+        title: `《春蚕》`,
+        verse: `念年前的一颗流星\n和今晚的月色\n沉默着问询`,
+        note: `跨越时间尺度的光影相遇，在静谧夜色里完成一次无声叩问。`
+      },
+
+      // 11-20: 告白深情
+      {
+        id: 11,
+        cat: `告白深情`,
+        title: `《雨》`,
+        verse: `它笨拙的阴影里，我看不清你的眼睛\n我幸福地暗想\n幸好雨没有吻过你的眼睛`,
+        note: `2026 最克制也最动人的偏爱：连雨滴落向你的眼睛都要微微吃醋。`
+      },
+      {
+        id: 12,
+        cat: `告白深情`,
+        title: `《今生》`,
+        verse: `她身后流淌着热烈的银河\n却已然美过一切话语\n你想象，有一天她让你打一个小结\n今生今世都不要解开`,
+        note: `从青丝发梢一路写到“热烈的银河”，再轻轻落回一个结的承诺。`
+      },
+      {
+        id: 13,
+        cat: `告白深情`,
+        title: `《你》`,
+        verse: `你，你，你——\n总喜欢躲在云后面\n晚霞只是你藏不住的侧颜`,
+        note: `口吃般的三个“你”字，把羞涩与满心欢喜写进了整片晚霞。`
+      },
+      {
+        id: 14,
+        cat: `告白深情`,
+        title: `《冬日》`,
+        verse: `我想说月光宁静而华丽，像是我门前的毯子\n可是万一你滑倒了\n或者我紧张了\n想说的话，一张口，化作一阵雪白的雾`,
+        note: `笨拙而真诚的紧张感，让冬夜门前的白雾比任何情话都烫手。`
+      },
+      {
+        id: 15,
+        cat: `告白深情`,
+        title: `《你沉沉睡去》`,
+        verse: `他们都太温柔、太安静\n好像不忍心打扰你\n所以我只是擦掉你额头的雪\n默默希望它下得再久一些`,
+        note: `“默默希望它下得再久一些”，是守护睡颜时最私密的心愿。`
+      },
+      {
+        id: 16,
+        cat: `告白深情`,
+        title: `《南半球》`,
+        verse: `一通通电话、一条条短信，忙着袭击我的手机\n可那时我也正忙\n忙着在南半球和春天相爱`,
+        note: `任世界忙着奔跑与燃烧，我只管在另一个半球专心和春天相爱。`
+      },
+      {
+        id: 17,
+        cat: `告白深情`,
+        title: `《歌声》`,
+        verse: `自然地握住哪一辆自行车的把手，就像\n在冬夜、城市和歌声的裂缝中\n牵住了爱人的手`,
+        note: `日常单车把手的触感，在冬夜裂缝里通往永恒的温柔瞬间。`
+      },
+      {
+        id: 18,
+        cat: `告白深情`,
+        title: `《在沉默的时刻》`,
+        verse: `在沉默的时刻\n你眼底平静，让我相信\n是湖水安慰了河流\n是大海托举了千帆`,
+        note: `不必言说的安稳力量：你的平静本身就是托举一切的海。`
+      },
+      {
+        id: 19,
+        cat: `告白深情`,
+        title: `《引力》（《三行情诗集》）`,
+        verse: `鸟儿通过飞翔对抗引力\n礁石通过沉默对抗潮汐\n亲爱的，我该通过什么对抗爱你？`,
+        note: `三行结构严密递进，最后一个反问让爱意成为不可抗拒的自然法则。`
+      },
+      {
+        id: 20,
+        cat: `告白深情`,
+        title: `《暮色》`,
+        verse: `昏黄的梦中你聆听着夜莺\n昏黄的小屋里我聆听着你的呼吸`,
+        note: `双重视听交叠：你在梦里听夜莺，我在清醒的炉火旁听你的呼吸。`
+      },
+
+      // 21-30: 童话梦幻
+      {
+        id: 21,
+        cat: `童话梦幻`,
+        title: `《我喜爱一些幸福的梦》`,
+        verse: `融化的巧克力，碎碎的奶油，\n刚刚熄灭的蜡烛，\n托住悄悄许下的愿望。`,
+        note: `充满味觉与温度的甜美意象，像一场永不褪色的生日梦境。`
+      },
+      {
+        id: 22,
+        cat: `童话梦幻`,
+        title: `《给我留一个糖果罐》`,
+        verse: `等我老得再也走不动了\n我就在窗边数着街边的孩子，直到我沉入我\n透明的梦\n梦里我轻轻敲碎罐子\n从里面飞出一些小小的透明的精灵`,
+        note: `把一生的善意与童真装进玻璃罐，直到暮年敲碎化作漫天精灵。`
+      },
+      {
+        id: 23,
+        cat: `童话梦幻`,
+        title: `《小偷》`,
+        verse: `夜是个小偷\n打包了路灯的怜惜\n溜进人间的市集`,
+        note: `把夜晚拟人化为温柔的小偷，连路灯的光都成了可打包的善意。`
+      },
+      {
+        id: 24,
+        cat: `童话梦幻`,
+        title: `《墙》`,
+        verse: `飞机越飞越高\n终于有一天冲出了家\n前方是洁白的丛云，留下身后五彩的墙`,
+        note: `献给十八岁的成长寓言：白色墙纸终会被飞翔的梦想染成五彩。`
+      },
+      {
+        id: 25,
+        cat: `童话梦幻`,
+        title: `《小野兽》`,
+        verse: `独属于小野兽的一种颜色\n是，一个天蓝蓝的下午\n发现自己在童话书里长大，变成大大的怪兽`,
+        note: `天蓝蓝的午后突如其来的成长觉察，既天真又带着一丝笨拙的自嘲。`
+      },
+      {
+        id: 26,
+        cat: `童话梦幻`,
+        title: `《海伦娜闪蝶》`,
+        verse: `海伦娜，你的一万只眼睛\n是不是都泛着光明？\n你的翅面是闪烁的浪花\n又为什么住在林间？`,
+        note: `对自然生灵发出的纯真连问，让森林里的蝴蝶泛起海浪般的微光。`
+      },
+      {
+        id: 27,
+        cat: `童话梦幻`,
+        title: `《秘密》`,
+        verse: `我的心是颗被咬过的苹果\n慌张的毛毛虫\n探出头来\n左顾右盼，兵荒马乱`,
+        note: `心动时那种“兵荒马乱”的局促，被写成苹果里探头的小毛毛虫。`
+      },
+      {
+        id: 28,
+        cat: `童话梦幻`,
+        title: `《午后》`,
+        verse: `小憩\n等待被幸福叫醒\n弹奏一首安静的午后`,
+        note: `仅十七字却自成一座秘密花园，午后阳光仿佛正轻轻落在琴键上。`
+      },
+      {
+        id: 29,
+        cat: `童话梦幻`,
+        title: `《花语》`,
+        verse: `等一个人\n能打开她的心房\n等我写完这一首小小诗\n就陪她去流浪`,
+        note: `带着轻盈童话感的誓言，写完一首诗就足以出发去流浪。`
+      },
+      {
+        id: 30,
+        cat: `童话梦幻`,
+        title: `《天使》`,
+        verse: `静静的原野，迢迢的苍穹\n我从空中坠落，望见你张开雪白的双翼\n歌唱在云端的天使，请把我拯救`,
+        note: `极具画面感的幻想巡礼，在坠落尽头仰望云端张开的雪白双翼。`
+      },
+
+      // 31-40: 哲思沉思
+      {
+        id: 31,
+        cat: `哲思沉思`,
+        title: `《石心》`,
+        verse: `我应该装作相信一颗石头的心\n留下一个空洞的天穹\n倾泻下一万加仑的阳光`,
+        note: `借精卫与女娲的古老神话反写现代心境，一万加仑的阳光极具冲击力。`
+      },
+      {
+        id: 32,
+        cat: `哲思沉思`,
+        title: `《群山》`,
+        verse: `万丈悬崖\n因为有风的轻语\n九曲深谷\n传递着古老回声`,
+        note: `在群山与大地母亲面前，所有个人的心事都融入了风的回声。`
+      },
+      {
+        id: 33,
+        cat: `哲思沉思`,
+        title: `《致朋友》`,
+        verse: `是凤凰就生来注定要飞到高天之上燃烧\n去放肆把晚霞涂鸦上野心\n从烈火中宣告归来`,
+        note: `炽热的友情颂歌，即便恒星终会枯竭，此刻也要把晚霞涂鸦上野心。`
+      },
+      {
+        id: 34,
+        cat: `哲思沉思`,
+        title: `《灯笼》`,
+        verse: `你看，美丽的误会\n像不像这个夜晚\n在街角提着灯笼，吸引行人\n而他只是经过`,
+        note: `街角的灯笼并不为谁独留，却让路过的人误以为自己被等待。`
+      },
+      {
+        id: 35,
+        cat: `哲思沉思`,
+        title: `《鸟》（《三行情诗集》）`,
+        verse: `“多么孤独啊。”麻雀说\n“多么自由啊。”鹦鹉也看向天空\n一只游隼自顾自沉默地飞`,
+        note: `三种视角并列，真正的自由与孤独从不参与别人的评价。`
+      },
+      {
+        id: 36,
+        cat: `哲思沉思`,
+        title: `《巴比伦》`,
+        verse: `风中有人相逢\n有人弹奏弓弦，像哭泣一样的\n琴声，在风中诉说一种\n比巴比伦更古老\n和巴比伦一同消逝的美丽`,
+        note: `把相遇与凝视放进两河流域的历史风沙，沧桑而宏阔。`
+      },
+      {
+        id: 37,
+        cat: `哲思沉思`,
+        title: `《泡泡》`,
+        verse: `于是我们不停奔跑\n不停祷告\n然后化作泡泡`,
+        note: `极简三行道尽奔赴与消逝的宿命感，轻盈却余震不止。`
+      },
+      {
+        id: 38,
+        cat: `哲思沉思`,
+        title: `《归宿》（《三行情诗集》）`,
+        verse: `任凭浪花在岸边呐喊\n云朵流泪灰心\n我的鸟群已经飞进森林`,
+        note: `外界的挽留与喧嚣都已无关，内心早有笃定的归途。`
+      },
+      {
+        id: 39,
+        cat: `哲思沉思`,
+        title: `《初雪》`,
+        verse: `狂暴的冬风没收我的\n外套，被撕扯成条条柳枝，飘落成团团柳絮\n下着柳絮般初雪的夜晚\n我迎着狂风，披着月光私奔`,
+        note: `从车水马龙的都市挤压感里跌出房间，转身披着月光向旷野私奔。`
+      },
+      {
+        id: 40,
+        cat: `哲思沉思`,
+        title: `《在仲夏未至的时节》`,
+        verse: `幼蝉破土的原因\n不是雨的教唆\n是对春的许诺\n“过完这一季，就唱给她听”`,
+        note: `将破土与鸣叫解释为一场守约，赋予自然界深沉的执念。`
+      },
+
+      // 41-50: 失落悲凉
+      {
+        id: 41,
+        cat: `失落悲凉`,
+        title: `《理由》`,
+        verse: `宁愿独自在海角死去，我许愿\n没有了在你身边的理由\n我就得浪迹天涯`,
+        note: `把留在身边的理由当作全部坐标，一旦失去便只剩天涯。`
+      },
+      {
+        id: 42,
+        cat: `失落悲凉`,
+        title: `《醒来》（《三行情诗集》）`,
+        verse: `在一个平常的早晨，幸福地\n以为抓住了你冰凉的手\n只有冰凉的被子抓住了我`,
+        note: `从“幸福地以为”到现实的反抓，短短三行完成一次精准的心碎。`
+      },
+      {
+        id: 43,
+        cat: `失落悲凉`,
+        title: `《无奈那天》（《三行情诗集》）`,
+        verse: `无奈我那天一个转身，留下\n一双想触碰又收回的手\n无奈你那天一个转身，雨落在电话亭上`,
+        note: `两个背向的转身与电话亭上的雨，定格了所有错过电影的经典镜头。`
+      },
+      {
+        id: 44,
+        cat: `失落悲凉`,
+        title: `《哦，亲爱的》`,
+        verse: `喔，亲爱的\n为什么碎成玻璃的一颗心\n与一个夜\n也能将美梦凑拼`,
+        note: `像消过磁的旧磁带反复倒带，在碎裂的夜里倔强拼凑美梦。`
+      },
+      {
+        id: 45,
+        cat: `失落悲凉`,
+        title: `《愚人》`,
+        verse: `每每陪着白天入眠\n醒来总游不出干燥的海\n只有在昨天才能做一个好梦\n也许明天`,
+        note: `“游不出干燥的海”，精准刻画出被困在失眠与回忆里的窒息感。`
+      },
+      {
+        id: 46,
+        cat: `失落悲凉`,
+        title: `《逝者》`,
+        verse: `人生是一万次无可奈何\n品尝过\n苦咸的气息\n甜蜜的死亡`,
+        note: `从“鸡声茅店月如霜”驶出黑洞的列车，在忘川完成对遗憾的告别。`
+      },
+      {
+        id: 47,
+        cat: `失落悲凉`,
+        title: `《纸月》`,
+        verse: `有一天大火烧着了纸折的你我\n我们注视着彼此：\n升腾，在烟中交融\n在夜里相拥`,
+        note: `即便怀疑爱会像纸一样燃尽，最终仍选择在烟与夜里相拥交融。`
+      },
+      {
+        id: 48,
+        cat: `失落悲凉`,
+        title: `《春蚕》`,
+        verse: `是飞蛾谁没有做过春蚕\n从心上抽出丝线\n编织命运、茧\n梦里扑向红烛，醒时泪眼阑干`,
+        note: `自我缠绕成茧，又梦里扑向红烛，古典词意与现代悲情浑然一体。`
+      },
+      {
+        id: 49,
+        cat: `失落悲凉`,
+        title: `《玻璃心》`,
+        verse: `如果心是一扇玻璃\n看到感情\n那我愿变得羽毛一样轻盈\n飘过每一盏窗\n丈量和你的距离`,
+        note: `透明的脆弱并不可怕，愿化作羽毛轻盈地丈量与你的距离。`
+      },
+      {
+        id: 50,
+        cat: `失落悲凉`,
+        title: `《钟情》`,
+        verse: `一世钟情，只是一个简单的瞬间\n他羞惭着低头\n痴痴地等画中人变老`,
+        note: `时间静止在画框之外，唯有守候的人独自承受漫长的深情。`
+      }
+    ];
+
+    /* =====================================================================
+       DATA: Roster Lists (49 total: 11 micro/three-line, 38 long-form)
+       ===================================================================== */
+    const ROSTER_DATA = {
+      micro: [
+        `《泡泡》`, `《理由》`, `《钟情》`, `【午后】`, `《小野兽》`, `《陪你看星星》`,
+        `《引力》（三行情诗）`, `《醒来》（三行情诗）`, `《归宿》（三行情诗）`,
+        `《无奈那天》（三行情诗）`, `《鸟》（三行情诗）`
+      ],
+      long: [
+        `《疑心病》`, `《群山》`, `《败血症》`, `《Would You Tell Me About That Place》`,
+        `【哦，亲爱的】`, `【在仲夏未至的时节】`, `【小偷】`, `【愚人】`, `【春蚕】`,
+        `【玻璃心】`, `【秘密】`, `【致朋友】`, `【逝者】`, `《今生》`, `《你》`,
+        `《你沉沉睡去》`, `《使命》`, `《冬日》`, `《初雪》`, `《南半球》`,
+        `《在沉默的时刻》`, `《墙》`, `《天使》`, `《巴比伦》`, `《我喜爱一些幸福的梦》`,
+        `《暮色》`, `《有时》`, `《木星和火星》`, `《歌声》`, `《海伦娜闪蝶》`,
+        `《灯笼》`, `《石心》`, `《纸月》`, `《给我留一个糖果罐》`, `《良夜》`,
+        `《花语》`, `《转》`, `《雨》`
+      ]
+    };
+
+    /* =====================================================================
+       DATA: Top 5 Imagery Leaderboard
+       ===================================================================== */
+    const IMAGERY_DATA = [
+      {
+        rank: `TOP 01`,
+        name: `宇宙星辰`,
+        en: `COSMOS & STARS`,
+        score: `26 篇高频出现`,
+        pct: 96,
+        desc: `星星、银河、月光、太阳、木星与火星构成了 2026 年最辽阔的坐标系。你常借助天体尺度来安放那些无法用日常语言衡量的思念与孤独。`,
+        keywords: [`繁星 / 星星`, `月光 / 纸月`, `银河 / 宇宙`, `太阳 / 流星`, `木星 / 火星`],
+        samples: [
+          { src: `《木星和火星》`, text: `可你像气体游离，而我只是固体\n我却总觉得，透过你深深的气体云\n有一颗同样炽热的心` },
+          { src: `《陪你看星星》`, text: `变成草甸上的两颗小石头\n依偎，直到星星也睡着了，闭上它遥远的眼睛` }
+        ]
+      },
+      {
+        rank: `TOP 02`,
+        name: `雨夜暮色`,
+        en: `RAIN, NIGHT & DUSK`,
+        score: `23 篇高频出现`,
+        pct: 85,
+        desc: `2026 年绝大多数故事都发生在傍晚、雨天或冬夜。昏黄路灯与淅沥雨声是诗人的“安全结界”，也是心跳最容易被听见的时刻。`,
+        keywords: [`雨 / 伞`, `良夜 / 冬夜`, `昏黄 / 暮色`, `路灯 / 灯笼`, `初雪 / 薄雾`],
+        samples: [
+          { src: `《雨》`, text: `一亿颗水珠不是场雨\n除非他们落下\n暴烈，来吻我的伞` },
+          { src: `《暮色》`, text: `昏黄的暮色里有一个昏黄的小屋\n昏黄的炉火旁映照出你昏黄的容颜` }
+        ]
+      },
+      {
+        rank: `TOP 03`,
+        name: `海洋远方`,
+        en: `OCEAN & FARAWAY`,
+        score: `18 篇高频出现`,
+        pct: 68,
+        desc: `小船、港湾、浪花、南半球与流浪反复出现在诗行中。大海既是托举千帆的依靠，也象征着告别与远行。`,
+        keywords: [`大海 / 苦海`, `小船 / 港湾`, `浪花 / 潮汐`, `南半球 / 天涯`, `流浪 / 远方`],
+        samples: [
+          { src: `《在沉默的时刻》`, text: `你眼底平静，让我相信\n是湖水安慰了河流\n是大海托举了千帆` },
+          { src: `《使命》`, text: `我像一艘小船被港湾保护\n没有铁铸的锚，我必须独自对抗洋流` }
+        ]
+      },
+      {
+        rank: `TOP 04`,
+        name: `纸页与器物`,
+        en: `PAPER, GLASS & WORDS`,
+        score: `15 篇高频出现`,
+        pct: 58,
+        desc: `白纸、纸鹤、玻璃心、糖果罐、墙纸与旧诗页——这些易碎或透明的微小物象，承载着你最柔软的童年记忆与珍贵秘密。`,
+        keywords: [`纸月 / 纸鹤`, `玻璃 / 水晶`, `糖果罐`, `白色墙纸`, `沉睡多年的纸`],
+        samples: [
+          { src: `《我喜爱一些幸福的梦》`, text: `天花板上的时间，星群的铭文，\n沉睡多年的纸，\n翻译成晦涩的诗。` },
+          { src: `《给我留一个糖果罐》`, text: `只是一个小小的透明的玻璃罐子\n我要在里面放一些小小的梦` }
+        ]
+      },
+      {
+        rank: `TOP 05`,
+        name: `花鸟生灵`,
+        en: `FLOWERS & CREATURES`,
+        score: `14 篇高频出现`,
+        pct: 52,
+        desc: `飞蛾、春蚕、蝴蝶、游隼、青蛙、幼蝉……万物在你笔下都有灵魂与语言，折射出人类在孤独、守约与破茧间的微妙心境。`,
+        keywords: [`游隼 / 飞鸟`, `海伦娜闪蝶`, `春蚕 / 飞蛾`, `幼蝉 / 毛毛虫`, `夜莺 / 青蛙`],
+        samples: [
+          { src: `《鸟》（《三行情诗集》）`, text: `“多么孤独啊。”麻雀说\n“多么自由啊。”鹦鹉也看向天空\n一只游隼自顾自沉默地飞` },
+          { src: `《海伦娜闪蝶》`, text: `你如何知道\n露水是不是花儿的泪眼\n自己是不是一只蝴蝶？` }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       DATA: Emotional Spectrum Insights & Writing Fingerprint
+       ===================================================================== */
+    const EMOTION_NOTES = [
+      {
+        name: `浪漫深情`,
+        pct: 32,
+        colorVar: `--data-1`,
+        desc: `占全年创作近三分之一。以《雨》《今生》《冬日》《你》为代表，常从微小的身体细节或自然景致切入，深情却不油腻。`
+      },
+      {
+        name: `梦幻童真`,
+        pct: 22,
+        colorVar: `--data-2`,
+        desc: `以《给我留一个糖果罐》《我喜爱一些幸福的梦》《墙》《小野兽》为代表，保留了用棉花糖、纸飞机和玻璃罐重构世界的孩子气。`
+      },
+      {
+        name: `哲思孤寂`,
+        pct: 20,
+        colorVar: `--data-3`,
+        desc: `以《鸟》《灯笼》《转》《石心》为代表，借游隼、灯笼和太阳公转，冷静探讨存在、误解与自我归宿。`
+      },
+      {
+        name: `微苦怅惘`,
+        pct: 18,
+        colorVar: `--data-4`,
+        desc: `以《无奈那天》《醒来》《哦，亲爱的》《春蚕》为代表，擅写“只差一寸”的错过与消过磁的回忆倒带。`
+      },
+      {
+        name: `暗涌挣扎`,
+        pct: 8,
+        colorVar: `--data-5`,
+        desc: `少数充满压迫感与深层焦虑的切片，直面心底的惶惑与暴雨般的窒息感，构成全卷不可或缺的阴影张力。`
+      }
+    ];
+
+    const FINGERPRINT_DATA = [
+      {
+        title: `01 / 排比呼告与叠词渲染`,
+        subtitle: `ANAPHORA & REPETITION`,
+        analysis: `你非常擅长用同一核心词的重复递增来制造沉浸式氛围。无论是氛围铺陈还是情绪爆发，都极具音乐般的节拍感。`,
+        examples: [
+          `《暮色》：全诗六节连续叠加“昏黄的暮色 / 昏黄的小屋 / 昏黄的炉火 / 昏黄的容颜 / 昏黄的梦中”，像油画笔触层层加厚。`,
+          `《致朋友》：以“嘿，朋友！/ 嗨，朋友！/ 啊，朋友！/ 哈，朋友！”四段式呼告推进，层层点燃情绪。`,
+          `《花语》：连续四组“等一朵花 / 等一场雨 / 等一滴来自星星的眼泪 / 等一个人”，将等待写成绵长的仪式。`
+        ]
+      },
+      {
+        title: `02 / 天体拟人与逆向反讽`,
+        subtitle: `COSMIC PERSONIFICATION & IRONY`,
+        analysis: `在你的诗学里，宇宙万物都有脾气与弱点。你拒绝仰视冰冷的宏大叙事，而是用一句轻巧的反问把庞然大物拉回身边。`,
+        examples: [
+          `《转》：“太阳并没有围着我们转 / 只是他犯的众多错误之一” —— 极其机智的反向幽默。`,
+          `《纸月》：“你疑心于我们永恒的爱 / 好像月亮疑心自己是一张白纸”。`,
+          `《你沉沉睡去》：“在冬眠之前听一只青蛙唱诗 / 凝霜之后看枫叶脸红”。`
+        ]
+      },
+      {
+        title: `03 / 极致尺度的物理对比`,
+        subtitle: `SCALE CONTRAST & MATERIAL METAPHORS`,
+        analysis: `将庞大天文数量或物理属性与极其具体的个人感受并置，产生令人惊艳的陌生化张力。`,
+        examples: [
+          `《雨》：“一亿颗水珠不是场雨 / 除非他们落下” —— 用亿级量词衬托一把伞下的方寸之地。`,
+          `《木星和火星》：“可你像气体游离，而我只是固体” —— 用气态巨行星与岩质行星隐喻性格隔阂。`,
+          `《石心》：“留下一个空洞的天穹 / 倾泻下一万加仑的阳光”。`
+        ]
+      },
+      {
+        title: `04 / 临界瞬间的留白转折`,
+        subtitle: `LIMINAL TURNING POINTS`,
+        analysis: `你的诗往往在“梦醒”“开门”“转身”“熄灯”的临界一秒发生反转，前面铺垫越柔和，结尾那一拍的落差就越深刻。`,
+        examples: [
+          `《醒来》：前两行是“幸福地以为抓住了你冰凉的手”，第三行瞬间坠落为“只有冰凉的被子抓住了我”。`,
+          `《灯笼》：以为黑夜的灯笼在等自己，直到最后一句才点破“而他只是经过”。`,
+          `《冬日》：想说出华丽情话的冲动，在开口瞬间“化作一阵雪白的雾”。`
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ===================================================================== */
+    let appState = {
+      currentSlipId: 1,
+      category: `全部`,
+      searchQuery: ``,
+      onlyFavorites: false,
+      showAllGrid: false,
+      favorites: [],
+      drawnCount: 1,
+      statsChartMode: `genre`,
+      rosterTab: `micro`,
+      activeImageryIdx: 0,
+      activeFpIdx: 0
+    };
+
+    let statsChartInstance = null;
+    let emotionChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            currentSlipId: appState.currentSlipId,
+            favorites: appState.favorites,
+            drawnCount: appState.drawnCount
+          });
+        }
+      } catch (e) {
+        // Ignore storage failure in standalone preview
+      }
+    }
+
+    /* =====================================================================
+       POEM SLIPS LOGIC
+       ===================================================================== */
+    function getFilteredSlips() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return POEM_SLIPS.filter(function(slip) {
+        const matchCat = appState.category === `全部` || slip.cat === appState.category;
+        const matchFav = !appState.onlyFavorites || appState.favorites.indexOf(slip.id) !== -1;
+        const matchQuery = !q || slip.title.toLowerCase().indexOf(q) !== -1 || slip.verse.toLowerCase().indexOf(q) !== -1 || slip.cat.indexOf(q) !== -1;
+        return matchCat && matchFav && matchQuery;
+      });
+    }
+
+    function getCategoryBadgeClass(cat) {
+      if (cat === `宇宙浪漫`) return `badge badge-brass`;
+      if (cat === `告白深情`) return `badge badge-coral`;
+      if (cat === `童话梦幻`) return `badge badge-lavender`;
+      if (cat === `哲思沉思`) return `badge badge-mint`;
+      return `badge`;
+    }
+
+    function renderFeaturedSlip() {
+      const slip = POEM_SLIPS.find(function(s) { return s.id === appState.currentSlipId; }) || POEM_SLIPS[0];
+      const serialEl = document.getElementById(`featured-serial`);
+      const catEl = document.getElementById(`featured-category`);
+      const verseEl = document.getElementById(`featured-verse`);
+      const titleEl = document.getElementById(`featured-title`);
+      const lineInfoEl = document.getElementById(`featured-line-info`);
+      const noteEl = document.getElementById(`featured-note`);
+      const favBtn = document.getElementById(`fav-toggle-btn`);
+      const favLabel = document.getElementById(`fav-toggle-label`);
+      const counterBadge = document.getElementById(`draw-counter-badge`);
+      const favFilterText = document.getElementById(`fav-filter-text`);
+
+      const padded = String(slip.id).padStart(3, `0`);
+      const lineCount = slip.verse.split(`\n`).length;
+
+      if (serialEl) serialEl.textContent = `SLIP #${padded} / 050`;
+      if (catEl) {
+        catEl.textContent = slip.cat;
+        catEl.className = getCategoryBadgeClass(slip.cat);
+      }
+      if (verseEl) verseEl.textContent = slip.verse;
+      if (titleEl) titleEl.textContent = slip.title;
+      if (lineInfoEl) lineInfoEl.textContent = `${lineCount} LINES · 2026 ARCHIVE`;
+      if (noteEl) noteEl.textContent = slip.note;
+
+      const isFav = appState.favorites.indexOf(slip.id) !== -1;
+      if (favBtn) favBtn.classList.toggle(`is-active`, isFav);
+      if (favLabel) favLabel.textContent = isFav ? `已收藏此签` : `收藏此签`;
+      if (counterBadge) counterBadge.textContent = `已观测 ${appState.drawnCount} 枚 · 收藏 ${appState.favorites.length} 枚`;
+      if (favFilterText) favFilterText.textContent = `仅看已收藏 (${appState.favorites.length})`;
+    }
+
+    function renderSlipsGrid() {
+      const grid = document.getElementById(`slips-grid`);
+      const countLbl = document.getElementById(`filtered-count-label`);
+      const expandRow = document.getElementById(`expand-row`);
+      const expandBtn = document.getElementById(`expand-grid-btn`);
+      if (!grid) return;
+
+      const list = getFilteredSlips();
+      if (countLbl) countLbl.textContent = `共匹配 ${list.length} 枚诗签`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align:center;">
+          <p style="margin:0 0 var(--space-md); color:var(--on-surface-variant);">当前筛选条件下没有找到诗签。</p>
+          <button type="button" class="btn btn-secondary" onclick="resetSlipFilters()">重置筛选与搜索</button>
+        </div>`;
+        if (expandRow) expandRow.style.display = `none`;
+        return;
+      }
+
+      const limit = (appState.showAllGrid || list.length <= 12 || appState.category !== `全部` || appState.searchQuery.trim() !== `` || appState.onlyFavorites) ? list.length : 12;
+      const visible = list.slice(0, limit);
+
+      grid.innerHTML = visible.map(function(slip) {
+        const isSel = slip.id === appState.currentSlipId;
+        const isFav = appState.favorites.indexOf(slip.id) !== -1;
+        const padded = String(slip.id).padStart(3, `0`);
+        return `<button type="button" class="slip-mini-card ${isSel ? `is-selected` : ``}" onclick="selectSlip(${slip.id})">
+          <div class="slip-meta-row">
+            <span class="coord-muted">#${padded}</span>
+            <span class="${getCategoryBadgeClass(slip.cat)}">${slip.cat}${isFav ? ` · ★` : ``}</span>
+          </div>
+          <p class="slip-mini-verse">${slip.verse}</p>
+          <div class="slip-mini-foot">
+            <span class="slip-mini-title">${slip.title}</span>
+            <span>点击装载至抽卡台 →</span>
+          </div>
+        </button>`;
+      }).join(``);
+
+      if (expandRow && expandBtn) {
+        if (list.length > 12 && appState.category === `全部` && appState.searchQuery.trim() === `` && !appState.onlyFavorites) {
+          expandRow.style.display = `flex`;
+          expandBtn.textContent = appState.showAllGrid ? `收起部分诗签列表` : `展开全部 ${list.length} 枚诗签图鉴`;
+        } else {
+          expandRow.style.display = `none`;
+        }
+      }
+    }
+
+    function animateFeaturedCard(callback) {
+      const card = document.getElementById(`featured-slip-card`);
+      if (!card) {
+        callback();
+        return;
+      }
+      card.classList.add(`is-drawing`);
+      setTimeout(function() {
+        callback();
+        card.classList.remove(`is-drawing`);
+      }, 160);
+    }
+
+    function selectSlip(id) {
+      appState.currentSlipId = id;
+      appState.drawnCount += 1;
+      animateFeaturedCard(function() {
+        renderFeaturedSlip();
+        renderSlipsGrid();
+      });
+      const stage = document.getElementById(`featured-slip-card`);
+      if (stage) stage.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      saveState();
+    }
+
+    function drawRandomSlip() {
+      const pool = getFilteredSlips();
+      const activePool = pool.length > 0 ? pool : POEM_SLIPS;
+      let next = activePool[Math.floor(Math.random() * activePool.length)];
+      if (activePool.length > 1 && next.id === appState.currentSlipId) {
+        const idx = activePool.findIndex(function(s) { return s.id === appState.currentSlipId; });
+        next = activePool[(idx + 1 + Math.floor(Math.random() * (activePool.length - 1))) % activePool.length];
+      }
+      appState.currentSlipId = next.id;
+      appState.drawnCount += 1;
+      setStatusMsg(``);
+      animateFeaturedCard(function() {
+        renderFeaturedSlip();
+        renderSlipsGrid();
+      });
+      saveState();
+    }
+
+    function stepSlip(delta) {
+      const pool = getFilteredSlips();
+      const activePool = pool.length > 0 ? pool : POEM_SLIPS;
+      const curIdx = activePool.findIndex(function(s) { return s.id === appState.currentSlipId; });
+      const nextIdx = curIdx === -1 ? 0 : (curIdx + delta + activePool.length) % activePool.length;
+      appState.currentSlipId = activePool[nextIdx].id;
+      appState.drawnCount += 1;
+      setStatusMsg(``);
+      animateFeaturedCard(function() {
+        renderFeaturedSlip();
+        renderSlipsGrid();
+      });
+      saveState();
+    }
+
+    function setSlipCategory(cat) {
+      appState.category = cat;
+      const btns = document.querySelectorAll(`#slip-filter-bar .chip-btn`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`is-active`, b.getAttribute(`data-cat`) === cat);
+      });
+      const pool = getFilteredSlips();
+      if (pool.length > 0 && !pool.some(function(s) { return s.id === appState.currentSlipId; })) {
+        appState.currentSlipId = pool[0].id;
+      }
+      renderFeaturedSlip();
+      renderSlipsGrid();
+    }
+
+    function toggleFavoriteFilter() {
+      appState.onlyFavorites = !appState.onlyFavorites;
+      const btn = document.getElementById(`fav-filter-btn`);
+      if (btn) btn.classList.toggle(`is-active`, appState.onlyFavorites);
+      const pool = getFilteredSlips();
+      if (pool.length > 0 && !pool.some(function(s) { return s.id === appState.currentSlipId; })) {
+        appState.currentSlipId = pool[0].id;
+      }
+      renderFeaturedSlip();
+      renderSlipsGrid();
+    }
+
+    function toggleCurrentFavorite() {
+      const id = appState.currentSlipId;
+      const idx = appState.favorites.indexOf(id);
+      if (idx === -1) {
+        appState.favorites.push(id);
+        setStatusMsg(`已将此诗签收入个人星标收藏`);
+      } else {
+        appState.favorites.splice(idx, 1);
+        setStatusMsg(`已从收藏夹移出`);
+      }
+      renderFeaturedSlip();
+      renderSlipsGrid();
+      saveState();
+    }
+
+    function copyCurrentSlip() {
+      const slip = POEM_SLIPS.find(function(s) { return s.id === appState.currentSlipId; }) || POEM_SLIPS[0];
+      const text = `${slip.verse}\n—— ${slip.title}（2026 年度创作回顾）`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          setStatusMsg(`诗句已复制到剪贴板`);
+        }).catch(function() {
+          setStatusMsg(`已选中诗句，可手动复制`);
+        });
+      } else {
+        setStatusMsg(`当前浏览器环境不支持自动剪贴板，请直接选中诗行复制`);
+      }
+    }
+
+    function setStatusMsg(msg) {
+      const el = document.getElementById(`oracle-status-msg`);
+      if (el) el.textContent = msg;
+    }
+
+    function handleSlipSearch(val) {
+      appState.searchQuery = val || ``;
+      renderSlipsGrid();
+    }
+
+    function toggleShowAllGrid() {
+      appState.showAllGrid = !appState.showAllGrid;
+      renderSlipsGrid();
+    }
+
+    function resetSlipFilters() {
+      appState.category = `全部`;
+      appState.searchQuery = ``;
+      appState.onlyFavorites = false;
+      const input = document.getElementById(`slip-search-input`);
+      if (input) input.value = ``;
+      const favBtn = document.getElementById(`fav-filter-btn`);
+      if (favBtn) favBtn.classList.remove(`is-active`);
+      setSlipCategory(`全部`);
+    }
+
+    function jumpAndDrawSlip() {
+      const sec = document.getElementById(`poem-slips`);
+      if (sec) sec.scrollIntoView({ behavior: `smooth` });
+      drawRandomSlip();
+    }
+
+    function quickFilterJump(cat) {
+      setSlipCategory(cat);
+      const sec = document.getElementById(`poem-slips`);
+      if (sec) sec.scrollIntoView({ behavior: `smooth` });
+      drawRandomSlip();
+    }
+
+    /* =====================================================================
+       SECTION 2: STATS CHART & ROSTER
+       ===================================================================== */
+    function renderStatsChart() {
+      const canvas = document.getElementById(`statsChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (statsChartInstance) statsChartInstance.destroy();
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const textMain = getCssToken(`--on-surface`);
+      const textSub = getCssToken(`--on-surface-variant`);
+      const gridColor = getCssToken(`--outline-variant`);
+
+      const isGenre = appState.statsChartMode === `genre`;
+      const labels = isGenre
+        ? [`现代长诗 / 自由诗`, `三行诗 / 短章微诗`]
+        : [`独立篇目正卷 (.docx 与《三行情诗集》)`, `手记与括号主题卷 (【...】与《...》)`];
+      const values = isGenre ? [38, 11] : [32, 17];
+      const colors = isGenre ? [c1, c2] : [c1, c3];
+
+      statsChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `篇目数量`,
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 4,
+            barThickness: 34
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ${ctx.parsed.x} 篇（占 ${((ctx.parsed.x / 49) * 100).toFixed(1)}%）`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              max: 45,
+              grid: { color: gridColor },
+              ticks: { color: textSub, font: { family: `JetBrains Mono` } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: textMain, font: { family: `Noto Sans SC`, size: 13 } }
+            }
+          }
+        }
+      });
+    }
+
+    function toggleStatsChartMode() {
+      appState.statsChartMode = appState.statsChartMode === `genre` ? `volume` : `genre`;
+      const btn = document.getElementById(`chart-mode-btn`);
+      if (btn) {
+        btn.textContent = appState.statsChartMode === `genre` ? `切换至：卷辑来源视图` : `切换至：体裁结构视图`;
+      }
+      renderStatsChart();
+    }
+
+    function setRosterTab(tab) {
+      appState.rosterTab = tab;
+      const bMicro = document.getElementById(`roster-btn-micro`);
+      const bLong = document.getElementById(`roster-btn-long`);
+      if (bMicro) bMicro.classList.toggle(`is-active`, tab === `micro`);
+      if (bLong) bLong.classList.toggle(`is-active`, tab === `long`);
+
+      const box = document.getElementById(`roster-chips`);
+      if (!box) return;
+      const items = ROSTER_DATA[tab] || [];
+      box.innerHTML = items.map(function(name) {
+        return `<span class="poem-pill">${name}</span>`;
+      }).join(``);
+    }
+
+    /* =====================================================================
+       SECTION 3: TOP 5 IMAGERY LEADERBOARD
+       ===================================================================== */
+    function renderImageryList() {
+      const listEl = document.getElementById(`imagery-list`);
+      if (!listEl) return;
+
+      listEl.innerHTML = IMAGERY_DATA.map(function(item, idx) {
+        const active = idx === appState.activeImageryIdx;
+        return `<button type="button" class="imagery-item ${active ? `is-active` : ``}" onclick="selectImagery(${idx})">
+          <div class="imagery-item-head">
+            <span class="imagery-rank-name">
+              <span class="imagery-rank-num">${item.rank}</span>
+              <span>${item.name}</span>
+            </span>
+            <span class="imagery-score">${item.score}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${item.pct}%;"></div>
+          </div>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderImageryDetail() {
+      const item = IMAGERY_DATA[appState.activeImageryIdx] || IMAGERY_DATA[0];
+      const rankEl = document.getElementById(`imagery-detail-rank`);
+      const enEl = document.getElementById(`imagery-detail-en`);
+      const titleEl = document.getElementById(`imagery-detail-title`);
+      const descEl = document.getElementById(`imagery-detail-desc`);
+      const kwEl = document.getElementById(`imagery-keywords`);
+      const samplesEl = document.getElementById(`imagery-samples`);
+
+      if (rankEl) rankEl.textContent = item.rank;
+      if (enEl) enEl.textContent = item.en;
+      if (titleEl) titleEl.textContent = `${item.name} · 意象观测详析`;
+      if (descEl) descEl.textContent = item.desc;
+      if (kwEl) {
+        kwEl.innerHTML = item.keywords.map(function(k) {
+          return `<span class="badge">${k}</span>`;
+        }).join(``);
+      }
+      if (samplesEl) {
+        samplesEl.innerHTML = item.samples.map(function(s) {
+          return `<div class="sample-quote-card">
+            <p class="sample-quote-text">${s.text}</p>
+            <span class="sample-quote-src">${s.src}</span>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    function selectImagery(idx) {
+      appState.activeImageryIdx = idx;
+      renderImageryList();
+      renderImageryDetail();
+    }
+
+    /* =====================================================================
+       SECTION 4: EMOTION SPECTRUM CHART
+       ===================================================================== */
+    function renderEmotionChart() {
+      const canvas = document.getElementById(`emotionChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (emotionChartInstance) emotionChartInstance.destroy();
+
+      const bgColor = getCssToken(`--background`);
+      const textMain = getCssToken(`--on-surface`);
+
+      emotionChartInstance = new Chart(canvas, {
+        type: `doughnut`,
+        data: {
+          labels: EMOTION_NOTES.map(function(e) { return e.name; }),
+          datasets: [{
+            data: EMOTION_NOTES.map(function(e) { return e.pct; }),
+            backgroundColor: EMOTION_NOTES.map(function(e) { return getCssToken(e.colorVar); }),
+            borderColor: bgColor,
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: `58%`,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: {
+                color: textMain,
+                padding: 14,
+                font: { family: `Noto Sans SC`, size: 12 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ${ctx.label}: ${ctx.parsed}%`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const pillsEl = document.getElementById(`emotion-pills`);
+      if (pillsEl) {
+        pillsEl.innerHTML = EMOTION_NOTES.map(function(e, i) {
+          return `<button type="button" class="chip-btn ${i === 0 ? `is-active` : ``}" onclick="selectEmotionNote(${i}, this)">
+            <span>${e.name}</span><span class="chip-count">${e.pct}%</span>
+          </button>`;
+        }).join(``);
+      }
+      const callout = document.getElementById(`emotion-callout`);
+      if (callout) callout.textContent = `${EMOTION_NOTES[0].name}（${EMOTION_NOTES[0].pct}%）：${EMOTION_NOTES[0].desc}`;
+    }
+
+    function selectEmotionNote(idx, btn) {
+      const pills = document.querySelectorAll(`#emotion-pills .chip-btn`);
+      pills.forEach(function(p) { p.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+      const item = EMOTION_NOTES[idx];
+      const callout = document.getElementById(`emotion-callout`);
+      if (callout && item) {
+        callout.textContent = `${item.name}（${item.pct}%）：${item.desc}`;
+      }
+    }
+
+    /* =====================================================================
+       SECTION 5: WRITING FINGERPRINT
+       ===================================================================== */
+    function selectFingerprint(idx) {
+      appState.activeFpIdx = idx;
+      const btns = document.querySelectorAll(`.fp-btn`);
+      btns.forEach(function(b, i) { b.classList.toggle(`is-active`, i === idx); });
+      const fp = FINGERPRINT_DATA[idx] || FINGERPRINT_DATA[0];
+      const detail = document.getElementById(`fp-detail`);
+      if (!detail) return;
+      detail.innerHTML = `
+        <span class="coord-label">${fp.subtitle}</span>
+        <h3 style="margin:var(--space-xs) 0 var(--space-sm); font-family:var(--font-headline); font-size:var(--subhead-size); color:var(--on-surface);">${fp.title}</h3>
+        <p style="margin:0 0 var(--space-md); color:var(--on-surface-variant); font-size:0.9375rem;">${fp.analysis}</p>
+        <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+          ${fp.examples.map(function(ex) {
+            return `<div style="padding:var(--space-sm) var(--space-md); background:var(--surface-container-low); border-left:2px solid var(--primary); font-size:0.9rem; color:var(--on-surface);">${ex}</div>`;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       SCROLL REVEAL & INIT
+       ===================================================================== */
+    function setupRevealObserver() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function(el) { io.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (typeof saved.currentSlipId === `number`) appState.currentSlipId = saved.currentSlipId;
+            if (Array.isArray(saved.favorites)) appState.favorites = saved.favorites;
+            if (typeof saved.drawnCount === `number`) appState.drawnCount = saved.drawnCount;
+          }
+        }
+      } catch (e) {
+        // Proceed with default state
+      }
+
+      renderFeaturedSlip();
+      renderSlipsGrid();
+      renderStatsChart();
+      setRosterTab(`micro`);
+      renderImageryList();
+      renderImageryDetail();
+      renderEmotionChart();
+      selectFingerprint(0);
+      setupRevealObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
